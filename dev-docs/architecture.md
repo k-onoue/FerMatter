@@ -31,6 +31,7 @@
    - Source mode directly edits real project files on disk with atomic writes.
 2. **Compiler isolation & cancellation:**
    - Compilations run against temporary project snapshots, never modifying the source directory to render.
+   - LaTeX builds preserve the project's compiler and search paths, but override both `latexmk` output and auxiliary directories so PDFs, logs, and SyncTeX files stay together in managed build storage.
    - Superseded render or navigation requests terminate the entire compiler process group immediately. Late callbacks are ignored.
 3. **Synchronization & offsets:**
    - UTF-16 code units are used consistently across scans, Monaco caret previews, and SyncTeX PDF navigation hits.

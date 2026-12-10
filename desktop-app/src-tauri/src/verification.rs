@@ -431,6 +431,7 @@ fn verify_zip_compiler_defaults(output: &Path) -> Result<()> {
     let mut reports = vec![];
     // Search-path-only rc files must use pdfLaTeX. Explicit LuaLaTeX and
     // latex/DVI settings must override that fallback, for either rc filename.
+    // Custom output/auxiliary paths must not redirect managed build artifacts.
     for (name, rc_name, mode, engine_check) in [
         (
             "default",
@@ -450,12 +451,18 @@ fn verify_zip_compiler_defaults(output: &Path) -> Result<()> {
             "$pdf_mode = 0;",
             r"\ifnum\pdfoutput=0\else\errmessage{Expected DVI}\fi",
         ),
+        (
+            "aux-dir",
+            ".latexmkrc",
+            "$pdf_mode = 4; $emulate_aux = 1; $aux_dir = '../separate aux'; $out_dir = '../separate output';",
+            r"\ifdefined\directlua\else\errmessage{Expected LuaLaTeX}\fi",
+        ),
     ] {
         let archive = workspace.join(format!("{name}.zip"));
         let mut zip = zip::ZipWriter::new(fs::File::create(&archive).map_err(err)?);
         let separator = if cfg!(windows) { ';' } else { ':' };
         let rc = format!("$ENV{{'TEXINPUTS'}} = './styles//{separator}' . ($ENV{{'TEXINPUTS'}} // '');\n{mode}\n");
-        let main = format!("\\documentclass{{article}}\n\\input{{definitions}}\n{engine_check}\n\\begin{{document}}\n$\\sample{{x}}$\n\\end{{document}}\n");
+        let main = format!("\\documentclass{{article}}\n\\input{{definitions}}\n{engine_check}\n\\begin{{document}}\n$\\sample{{x}}$ and $\\sample{{y}}$\n\\end{{document}}\n");
         for (path, text) in [
             ("main.tex", main.as_str()),
             (rc_name, rc.as_str()),
@@ -491,12 +498,14 @@ fn verify_zip_compiler_defaults(output: &Path) -> Result<()> {
             &cancel,
             |card| rendered.push(card),
         )?;
-        if rendered.len() != 1 || rendered[0]["status"] != "ready" {
+        if rendered.len() != 2 || rendered.iter().any(|card| card["status"] != "ready") {
             return Err(format!("ZIP compiler {name}: {rendered:?}"));
         }
-        for key in ["svgPath", "pngPath", "pdfPath"] {
-            if fs::metadata(string(&rendered[0], key)).map_err(err)?.len() == 0 {
-                return Err(format!("ZIP compiler {name}: empty {key}"));
+        for card in &rendered {
+            for key in ["svgPath", "pngPath", "pdfPath"] {
+                if fs::metadata(string(card, key)).map_err(err)?.len() == 0 {
+                    return Err(format!("ZIP compiler {name}: empty {key}"));
+                }
             }
         }
         let document = compiler::document(
@@ -507,6 +516,12 @@ fn verify_zip_compiler_defaults(output: &Path) -> Result<()> {
             &Value::Null,
             &cancel,
         )?;
+        let pdf = Path::new(string(&document, "pdfPath"));
+        for extension in ["log", "synctex.gz"] {
+            if !pdf.with_extension(extension).is_file() {
+                return Err(format!("ZIP compiler {name}: missing document {extension}"));
+            }
+        }
         if fingerprint(&root)? != before {
             return Err("ZIP compilation changed project sources.".into());
         }

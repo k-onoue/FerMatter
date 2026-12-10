@@ -348,6 +348,9 @@ fn tex_args(stage: &Path, engine: &str, out: &Path, main: &str, pdf: bool) -> Re
         "-latexoption=-no-shell-escape",
     ]));
     a.push(format!("-outdir={}", path(out)));
+    // Project rc files may redirect logs/auxiliary files away from outdir.
+    // Keep them beside the PDF in our managed build directory.
+    a.push(format!("-auxdir={}", path(out)));
     a.push(main.into());
     Ok(a)
 }
@@ -1336,6 +1339,7 @@ mod tests {
         )
         .unwrap();
         assert!(options.contains(&"-outdir=C:/project folder/Output".into()));
+        assert!(options.contains(&"-auxdir=C:/project folder/Output".into()));
     }
     #[cfg(unix)]
     #[test]

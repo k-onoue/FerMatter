@@ -8,6 +8,12 @@
 
 ## [Unreleased]
 
+- Fix repeated rendering retries when a project's `latexmkrc` puts auxiliary files in a separate directory.
+
+- Update `serde_json` to 1.0.157 for [RUSTSEC-2026-0649](https://rustsec.org/advisories/RUSTSEC-2026-0649.html), [RUSTSEC-2026-0650](https://rustsec.org/advisories/RUSTSEC-2026-0650.html), and [RUSTSEC-2026-0659](https://rustsec.org/advisories/RUSTSEC-2026-0659.html); use `css-what` 8.1.0 in the website build for its [selector security fixes](https://github.com/fb55/css-what/releases/tag/v8.1.0).
+
+- Update Monaco's `dompurify` dependency to 3.5.1 for [SAFE_FOR_TEMPLATES bypass fixes](https://github.com/advisories/GHSA-hrxw-jjj6-2g2j).
+
 - Update the desktop app's indirect `cookie` dependency to 0.18.3, addressing [RUSTSEC-2026-0594](https://rustsec.org/advisories/RUSTSEC-2026-0594.html).
 
 - Keep Linux native menu labels readable in light appearance when the system GTK theme is itself dark, such as `Yaru-dark` ([#154](https://github.com/k-onoue/FerMatter/issues/154)).
