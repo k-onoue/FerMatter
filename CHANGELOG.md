@@ -8,6 +8,8 @@
 
 ## [Unreleased]
 
+- Fix repeated rendering retries when a project's `latexmkrc` puts auxiliary files in a separate directory.
+
 - Update the desktop app's indirect `cookie` dependency to 0.18.3, addressing [RUSTSEC-2026-0594](https://rustsec.org/advisories/RUSTSEC-2026-0594.html).
 
 - Keep Linux native menu labels readable in light appearance when the system GTK theme is itself dark, such as `Yaru-dark` ([#154](https://github.com/k-onoue/FerMatter/issues/154)).
