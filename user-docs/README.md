@@ -32,6 +32,8 @@ Configure default storage in **Settings → Projects → Default project folder*
 
 Project tabs remember your view mode (Library or Source), open files, and PDF scroll position.
 
+If copying a folder is rejected because it contains a symbolic link, use **Open Project** to open the original folder in place. You do not need to delete the link.
+
 ### ZIP imports
 
 - Limits: 1 GiB per archive, 10,000 entries, 512 MiB of extracted files and 64 MiB of directory metadata.

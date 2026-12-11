@@ -8,6 +8,8 @@
 
 ## [Unreleased]
 
+- Render LaTeX cards even when project cleanup removes the compiler log, including quiet builds. Identify the link or special file blocking a folder copy and clarify the **Open Project** alternative.
+
 - Fix repeated rendering retries when a project's `latexmkrc` puts auxiliary files in a separate directory.
 
 - Update `serde_json` to 1.0.157 for [RUSTSEC-2026-0649](https://rustsec.org/advisories/RUSTSEC-2026-0649.html), [RUSTSEC-2026-0650](https://rustsec.org/advisories/RUSTSEC-2026-0650.html), and [RUSTSEC-2026-0659](https://rustsec.org/advisories/RUSTSEC-2026-0659.html); use `css-what` 8.1.0 in the website build for its [selector security fixes](https://github.com/fb55/css-what/releases/tag/v8.1.0).

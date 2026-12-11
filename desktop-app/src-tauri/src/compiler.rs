@@ -820,7 +820,13 @@ fn render_tex_group(
             };
             previews.push(format!("\\begin{{preview}}\n{body}\n\\end{{preview}}"));
         }
-        let document=format!("\\PassOptionsToPackage{{active,tightpage}}{{preview}}\n{preamble}\n{}\n{}\n\\usepackage{{preview}}\n\\pagestyle{{empty}}\n\\begin{{document}}\n\\ifdefined\\ClearShipoutPictureBG\\ClearShipoutPictureBG\\fi\n\\ifdefined\\ClearShipoutPictureFG\\ClearShipoutPictureFG\\fi\n\\ifdefined\\nolinenumbers\\nolinenumbers\\fi\n\\ifdefined\\tikzexternaldisable\\tikzexternaldisable\\fi\n\\makeatletter\\typeout{{SLIDEMATHFONT:\\f@size}}\\makeatother\n{}\n\\end{{document}}\n",if figures{"\\usepackage{tikz}"}else{""},if colored{"\\usepackage{xcolor}"}else{""},previews.join("\n"));
+        // Project cleanup hooks may remove TeX logs, and quiet builds omit
+        // terminal diagnostics. Keep the measured size in our own artifact.
+        let font_measurement = r"\makeatletter\newwrite\FerMatterFontSize
+\immediate\openout\FerMatterFontSize=\jobname.fermatter-font
+\immediate\write\FerMatterFontSize{\f@size}
+\immediate\closeout\FerMatterFontSize\makeatother";
+        let document=format!("\\PassOptionsToPackage{{active,tightpage}}{{preview}}\n{preamble}\n{}\n{}\n\\usepackage{{preview}}\n\\pagestyle{{empty}}\n\\begin{{document}}\n\\ifdefined\\ClearShipoutPictureBG\\ClearShipoutPictureBG\\fi\n\\ifdefined\\ClearShipoutPictureFG\\ClearShipoutPictureFG\\fi\n\\ifdefined\\nolinenumbers\\nolinenumbers\\fi\n\\ifdefined\\tikzexternaldisable\\tikzexternaldisable\\fi\n{font_measurement}\n{}\n\\end{{document}}\n",if figures{"\\usepackage{tikz}"}else{""},if colored{"\\usepackage{xcolor}"}else{""},previews.join("\n"));
         fs::write(stage.join(format!("{job}.tex")), document).map_err(err)?;
         run(
             "latexmk",
@@ -844,14 +850,16 @@ fn render_tex_group(
         if pages != Some(group.len()) {
             return Err("Rendered page count does not match equation count.".into());
         }
-        let log = String::from_utf8(read_bounded(
-            &output.join(format!("{job}.log")),
-            8 * 1024 * 1024,
+        let measured_size = String::from_utf8(read_bounded(
+            &output.join(format!("{job}.fermatter-font")),
+            64,
         )?)
         .map_err(err)?;
-        let size = scan::re(r"SLIDEMATHFONT:([0-9.]+)")
-            .captures(&log)
-            .and_then(|v| v[1].parse::<f64>().ok())
+        let size = measured_size
+            .trim()
+            .parse::<f64>()
+            .ok()
+            .filter(|size| size.is_finite() && *size > 0.)
             .ok_or("Could not measure font size")?;
         for (index, (card, base)) in group.iter().enumerate() {
             c.check()?;
