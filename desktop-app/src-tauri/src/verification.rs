@@ -457,12 +457,24 @@ fn verify_zip_compiler_defaults(output: &Path) -> Result<()> {
             "$pdf_mode = 4; $emulate_aux = 1; $aux_dir = '../separate aux'; $out_dir = '../separate output';",
             r"\ifdefined\directlua\else\errmessage{Expected LuaLaTeX}\fi",
         ),
+        (
+            "cleanup",
+            ".latexmkrc",
+            r#"END { for my $dir ($out_dir, $aux_dir) { opendir(my $dh, $dir) or next; unlink map { "$dir/$_" } grep { /\.(?:log|aux|synctex\.gz)$/ } readdir($dh); closedir $dh; } }"#,
+            r"\ifdefined\pdfoutput\else\errmessage{Expected pdfTeX}\fi",
+        ),
+        (
+            "quiet-cleanup",
+            "latexmkrc",
+            r#"$silent = 1; END { for my $dir ($out_dir, $aux_dir) { opendir(my $dh, $dir) or next; unlink map { "$dir/$_" } grep { /\.(?:log|aux|synctex\.gz)$/ } readdir($dh); closedir $dh; } }"#,
+            r"\ifdefined\pdfoutput\else\errmessage{Expected pdfTeX}\fi",
+        ),
     ] {
         let archive = workspace.join(format!("{name}.zip"));
         let mut zip = zip::ZipWriter::new(fs::File::create(&archive).map_err(err)?);
         let separator = if cfg!(windows) { ';' } else { ':' };
         let rc = format!("$ENV{{'TEXINPUTS'}} = './styles//{separator}' . ($ENV{{'TEXINPUTS'}} // '');\n{mode}\n");
-        let main = format!("\\documentclass{{article}}\n\\input{{definitions}}\n{engine_check}\n\\begin{{document}}\n$\\sample{{x}}$ and $\\sample{{y}}$\n\\end{{document}}\n");
+        let main = format!("\\documentclass[11pt]{{article}}\n\\input{{definitions}}\n{engine_check}\n\\begin{{document}}\n$\\sample{{x}}$ and $\\sample{{y}}$\n\\end{{document}}\n");
         for (path, text) in [
             ("main.tex", main.as_str()),
             (rc_name, rc.as_str()),
@@ -502,6 +514,9 @@ fn verify_zip_compiler_defaults(output: &Path) -> Result<()> {
             return Err(format!("ZIP compiler {name}: {rendered:?}"));
         }
         for card in &rendered {
+            if (card["sourceFontSize"].as_f64().unwrap_or_default() - 10.95).abs() > 0.01 {
+                return Err(format!("ZIP compiler {name}: incorrect measured font size"));
+            }
             for key in ["svgPath", "pngPath", "pdfPath"] {
                 if fs::metadata(string(card, key)).map_err(err)?.len() == 0 {
                     return Err(format!("ZIP compiler {name}: empty {key}"));
@@ -518,8 +533,8 @@ fn verify_zip_compiler_defaults(output: &Path) -> Result<()> {
         )?;
         let pdf = Path::new(string(&document, "pdfPath"));
         for extension in ["log", "synctex.gz"] {
-            if !pdf.with_extension(extension).is_file() {
-                return Err(format!("ZIP compiler {name}: missing document {extension}"));
+            if pdf.with_extension(extension).is_file() == name.ends_with("cleanup") {
+                return Err(format!("ZIP compiler {name}: unexpected document {extension} state"));
             }
         }
         if fingerprint(&root)? != before {

@@ -159,7 +159,13 @@ pub fn copy_folder(source: &Path, parent: &Path, name: &str) -> Result<PathBuf> 
         }
         let kind = entry.file_type();
         if kind.is_symlink() || (!kind.is_dir() && !kind.is_file()) {
-            return Err("Folder imports cannot contain symbolic links or special files. Use Open Project to open this folder in place.".into());
+            let relative = entry.path().strip_prefix(&source).map_err(err)?;
+            let kind = if kind.is_symlink() {
+                "a symbolic link"
+            } else {
+                "a special file"
+            };
+            return Err(format!("Cannot copy this folder: {} is {kind}. Use Open Project to open the original folder without copying it.", relative.display()));
         }
         let target = temp
             .path()
@@ -271,10 +277,9 @@ mod tests {
         #[cfg(unix)]
         std::os::unix::fs::symlink("main.typ", source.join("linked.typ")).unwrap();
         let parent = temp.path().join("Destination");
-        #[cfg(unix)]
-        assert!(import(&source, &parent)
-            .unwrap_err()
-            .contains("symbolic links"));
+        let error = import(&source, &parent).unwrap_err();
+        assert!(error.contains("linked.typ is a symbolic link"));
+        assert!(error.contains("Open Project"));
         assert_eq!(fs::read_dir(parent).unwrap().count(), 0);
     }
 
