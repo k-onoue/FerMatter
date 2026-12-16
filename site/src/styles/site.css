@@ -1,5 +1,8 @@
+@import "@fontsource-variable/hanken-grotesk/wght.css";
+@import "@fontsource-variable/hanken-grotesk/wght-italic.css";
+
 :root {
-  --sl-font: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --sl-font: "Hanken Grotesk Variable";
   --sl-nav-height: 5rem;
   --sl-color-accent-low: #262626;
   --sl-color-accent: #c4c4c4;
