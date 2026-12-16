@@ -3,6 +3,12 @@ import { fileURLToPath } from "node:url";
 import { DEMOS } from "../../scripts/prepare-demo.mjs";
 import { readSnapshot } from "../../scripts/download-stats.mjs";
 
+// Ship the license from the same package as the self-hosted font files.
+cpSync(
+  new URL(import.meta.resolve("@fontsource-variable/hanken-grotesk/LICENSE")),
+  new URL("../public/licenses/hanken-grotesk.txt", import.meta.url),
+);
+
 // Import the snapshot as build data; page import.meta.url changes after bundling.
 const snapshot = readSnapshot(
   new URL("../public/stats/downloads.json", import.meta.url),

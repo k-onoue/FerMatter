@@ -39,4 +39,5 @@ site/.astro/
 site/legacy-dist/
 site/public/stats/
 site/public/downloads/
+site/public/licenses/hanken-grotesk.txt
 site/src/data/downloads.generated.json
