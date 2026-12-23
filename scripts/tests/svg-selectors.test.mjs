@@ -6,8 +6,8 @@ const requireFromSite = createRequire(
   new URL("../../site/package.json", import.meta.url),
 );
 
-test("site SVG optimization preserves selector matching with the security override", () => {
-  // Exercise both SVGO and its CommonJS css-select dependency with ESM css-what.
+test("site SVG optimization preserves selector matching with the security overrides", () => {
+  // SVGO's CommonJS entry point loads the ESM builds of css-select and css-what.
   const { optimize } = requireFromSite("svgo");
   const source = `<svg xmlns="http://www.w3.org/2000/svg">
     <style>g#plot > rect.point:not([data-skip]) { fill: red; stroke: blue; }</style>

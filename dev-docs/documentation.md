@@ -32,7 +32,7 @@
 ## Build and preview
 
 - Node.js 24.22.1+ LTS recommended; CI uses `.node-version`. Supported alternatives: 22.23.4+ and 26.12.1+ within those major versions. These minimums include the [2026-10-21 security fixes](https://nodejs.org/en/blog/vulnerability/october-2026-security-releases). App runtime requirements are separate.
-- `site/package.json` overrides `css-what` to [8.1.0](https://github.com/fb55/css-what/releases/tag/v8.1.0) for selector security fixes until SVGO adopts it. Its ESM-only exports require Node.js 20.19+, already covered above; `svg-selectors.test.mjs` checks SVGO/css-select interoperability.
+- Under `svgo`, `site/package.json` pins [css-what 8.1.0](https://github.com/fb55/css-what/releases/tag/v8.1.0) and `css-select` 7 to use [patched domutils](https://github.com/advisories/GHSA-42h4-gpjh-8xhf). Remove these overrides when SVGO supports the patched versions directly. Run `svg-selectors.test.mjs` to check selector matching.
 
 ```sh
 npm --prefix scripts ci
