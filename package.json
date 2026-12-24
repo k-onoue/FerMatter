@@ -8,8 +8,8 @@
   "scripts": {
     "format": "npm run format:web && npm run format:rust",
     "format:check": "npm run format:web:check && npm run format:rust:check",
-    "format:web": "prettier --write --ignore-path .gitignore --ignore-path .prettierignore \"{desktop-app,site,scripts}/**/*.{astro,js,jsx,mjs,cjs,ts,tsx,html,css,json}\" \".github/**/*.yml\" \"*.json\" \".prettierrc.json\"",
-    "format:web:check": "prettier --check --ignore-path .gitignore --ignore-path .prettierignore \"{desktop-app,site,scripts}/**/*.{astro,js,jsx,mjs,cjs,ts,tsx,html,css,json}\" \".github/**/*.yml\" \"*.json\" \".prettierrc.json\"",
+    "format:web": "prettier --write --ignore-path .gitignore --ignore-path .prettierignore \"{desktop-app,site,scripts,vscode-extension}/**/*.{astro,js,jsx,mjs,cjs,ts,tsx,html,css,json}\" \".github/**/*.yml\" \"*.json\" \".prettierrc.json\"",
+    "format:web:check": "prettier --check --ignore-path .gitignore --ignore-path .prettierignore \"{desktop-app,site,scripts,vscode-extension}/**/*.{astro,js,jsx,mjs,cjs,ts,tsx,html,css,json}\" \".github/**/*.yml\" \"*.json\" \".prettierrc.json\"",
     "format:rust": "./desktop-app/scripts/format.sh",
     "format:rust:check": "./desktop-app/scripts/format.sh --check"
   },

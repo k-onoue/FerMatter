@@ -11,6 +11,7 @@ Developer guidelines and architectural references for humans and agents. Markdow
 | --- | --- |
 | **Setup & Workflow** | [Development](development.md) |
 | **Desktop App** | [Desktop App Overview](../desktop-app/README.md) |
+| **VS Code** | [Extension development](reference/vscode.md) |
 | **Architecture** | [Architecture & Responsibilities](architecture.md) |
 | **Testing** | [Testing & Verification](testing.md) |
 | **Code Review** | [Reviewing Standards](reviewing.md) |
@@ -22,6 +23,7 @@ Developer guidelines and architectural references for humans and agents. Markdow
 | Path | Contents |
 | --- | --- |
 | `desktop-app/` | Rust (Tauri 2) and React/TypeScript desktop application |
+| `vscode-extension/` | VS Code extension and platform-specific VSIX packaging |
 | `dev-docs/` | Development, architecture, and release documentation |
 | `user-docs/` | Markdown sources for public guides |
 | `site/` | Astro / Starlight website and public media assets |

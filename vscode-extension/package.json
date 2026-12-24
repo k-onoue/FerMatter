@@ -1,0 +1,165 @@
+{
+  "name": "fermatter",
+  "displayName": "FerMatter",
+  "description": "Edit and export equations from LaTeX and SyncTeX PDFs as slide-ready SVGs.",
+  "publisher": "fermatter",
+  "version": "0.1.0",
+  "license": "SEE LICENSE IN dist/LICENSE",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/k-onoue/FerMatter.git",
+    "directory": "vscode-extension"
+  },
+  "engines": {
+    "vscode": "^1.105.0"
+  },
+  "categories": [
+    "Visualization",
+    "Other"
+  ],
+  "keywords": [
+    "latex",
+    "synctex",
+    "equations",
+    "svg",
+    "slides"
+  ],
+  "main": "./dist/extension.js",
+  "extensionKind": [
+    "ui"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false,
+      "description": "Compiling equations runs local TeX and may execute the workspace's latexmk configuration."
+    },
+    "virtualWorkspaces": false
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "fermatter.edit",
+        "title": "Edit Equation",
+        "category": "FerMatter"
+      },
+      {
+        "command": "fermatter.copy",
+        "title": "Copy Equation as SVG",
+        "category": "FerMatter"
+      },
+      {
+        "command": "fermatter.export",
+        "title": "Export Equation as SVG…",
+        "category": "FerMatter"
+      },
+      {
+        "command": "fermatter.pdf",
+        "title": "Open Equation PDF",
+        "category": "FerMatter",
+        "icon": "$(file-pdf)"
+      },
+      {
+        "command": "fermatter.reopen",
+        "title": "Re-edit SVG",
+        "category": "FerMatter"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "fermatter.edit",
+          "when": "resourceScheme == file && resourceExtname == .tex",
+          "group": "fermatter@1"
+        },
+        {
+          "command": "fermatter.copy",
+          "when": "resourceScheme == file && resourceExtname == .tex",
+          "group": "fermatter@2"
+        },
+        {
+          "command": "fermatter.export",
+          "when": "resourceScheme == file && resourceExtname == .tex",
+          "group": "fermatter@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "fermatter.pdf",
+          "when": "resourceScheme == file && resourceExtname == .pdf",
+          "group": "navigation@10"
+        },
+        {
+          "command": "fermatter.reopen",
+          "when": "resourceScheme == file && resourceExtname == .svg",
+          "group": "navigation@10"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "fermatter.pdf",
+          "when": "resourceScheme == file && resourceExtname == .tex",
+          "group": "navigation@90"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "fermatter.edit",
+          "when": "resourceExtname == .tex"
+        },
+        {
+          "command": "fermatter.copy",
+          "when": "resourceExtname == .tex"
+        },
+        {
+          "command": "fermatter.export",
+          "when": "resourceExtname == .tex"
+        }
+      ]
+    },
+    "customEditors": [
+      {
+        "viewType": "fermatter.pdfPreview",
+        "displayName": "FerMatter Equation PDF",
+        "selector": [
+          {
+            "filenamePattern": "*.pdf"
+          }
+        ],
+        "priority": "option"
+      },
+      {
+        "viewType": "fermatter.svgEditor",
+        "displayName": "FerMatter Equation Editor",
+        "selector": [
+          {
+            "filenamePattern": "*.svg"
+          }
+        ],
+        "priority": "option"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc && node scripts/assets.mjs",
+    "build": "npm run compile && node scripts/native.mjs",
+    "test": "npm run build && node --test test/*.test.cjs",
+    "package": "npm run build && node scripts/package.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "1.105.0",
+    "@vscode/vsce": "4.1.1",
+    "pdfjs-dist": "6.5.438",
+    "typescript": "^5.9.0"
+  },
+  "overrides": {
+    "@vscode/vsce": {
+      "minimatch": "11.0.22"
+    }
+  },
+  "files": [
+    "dist/**",
+    "media/**",
+    "README.md"
+  ]
+}
