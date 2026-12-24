@@ -2,6 +2,7 @@ mod automation;
 mod cache;
 mod color_sampler;
 mod compiler;
+pub mod editor_bridge;
 mod export;
 mod extraction;
 mod files;

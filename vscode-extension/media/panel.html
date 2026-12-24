@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src {{csp}}; style-src {{csp}}; img-src data:; worker-src blob: {{csp}}; connect-src {{csp}}; font-src {{csp}} blob: data:;"
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="stylesheet" href="{{media}}/panel.css" />
+    <title>FerMatter</title>
+  </head>
+  <body data-kind="{{kind}}" data-pdf="{{pdf}}">
+    <div id="paper" hidden>
+      <header>
+        <button id="prev" title="Previous page" aria-label="Previous page">
+          ‹
+        </button>
+        <span id="page"></span>
+        <button id="next" title="Next page" aria-label="Next page">›</button>
+        <div class="space"></div>
+        <button id="smaller" aria-label="Zoom out">−</button>
+        <button id="fit">Fit</button>
+        <button id="bigger" aria-label="Zoom in">+</button>
+        <button id="refresh" aria-label="Reload PDF" title="Reload PDF">
+          ↻
+        </button>
+      </header>
+      <div id="scroll">
+        <div id="sheet">
+          <canvas id="canvas"></canvas>
+          <button
+            id="highlight"
+            title="Edit equation"
+            aria-label="Edit equation"
+            hidden
+          ></button>
+        </div>
+      </div>
+    </div>
+    <p id="status" role="status">Opening FerMatter…</p>
+    <dialog id="editor" aria-labelledby="title">
+      <header>
+        <h2 id="title">Edit equation</h2>
+        <div class="space"></div>
+        <button id="reset">Reset</button>
+        <button id="close" title="Close" aria-label="Close" hidden>×</button>
+      </header>
+      <div id="preview">
+        <img id="image" alt="Equation preview" hidden />
+        <span id="waiting">Rendering…</span>
+      </div>
+      <div id="fields">
+        <label for="source">LaTeX</label>
+        <textarea
+          id="source"
+          rows="6"
+          aria-label="LaTeX source"
+          spellcheck="false"
+          autocapitalize="off"
+          autocomplete="off"
+        ></textarea>
+        <div id="options">
+          <label for="size">Size</label>
+          <input type="number" id="size" min="1" max="200" value="30" /> pt
+          <div class="space"></div>
+          <label for="color">Color</label>
+          <input type="color" id="color" value="#000000" />
+          <button id="original" title="Use document colors">Original</button>
+        </div>
+        <section id="review" hidden>
+          <details open>
+            <summary>Review the embedded LaTeX before rendering</summary>
+            <pre id="preamble"></pre>
+          </details>
+          Only render source you trust. TeX can read local files.
+        </section>
+        <p role="status" id="feedback"></p>
+        <footer>
+          <button id="render">Render</button>
+          <div class="space"></div>
+          <button id="copy" disabled>Copy SVG</button>
+          <button id="save" class="primary" disabled>Export SVG…</button>
+        </footer>
+      </div>
+    </dialog>
+    <script type="module" src="{{media}}/panel.js"></script>
+  </body>
+</html>
