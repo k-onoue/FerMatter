@@ -793,7 +793,7 @@ fn render_typst(
     }
     result
 }
-fn render_tex_group(
+pub(crate) fn render_tex_group(
     stage: &Path,
     output: &Path,
     engine: &str,
