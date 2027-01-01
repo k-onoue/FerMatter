@@ -8,7 +8,7 @@ Import and Export. Shortcuts can be reset; choose Default to reset the theme.
 - `keybindings.json` contains shortcut overrides. Recording or clearing a shortcut
   saves the file immediately.
 - `theme.json` contains the active theme, including both light and dark palettes.
-- `preferences.json` stores appearance, auto-save and window preferences. `projectView` is `grid` (default) or `list`; older files without it keep the grid view. Optional `projectDirectory` is an absolute path; missing/empty uses Documents/Mathlidelux. **Settings → Projects** changes it without moving existing projects.
+- `preferences.json` stores appearance, auto-save and window preferences. `projectView` is `grid` (default) or `list`. Older files without it keep the grid view. Optional `projectDirectory` is an absolute path. Missing or empty values use the [platform default](storage.md#locations). **Settings → Projects** changes it without moving existing projects.
 - `instant.json` stores reusable global Instant defaults; edit through the settings of Instant opened from Projects, or the revealed JSON file. Drafts/history are separate.
 - Legacy `preferences.json.dockIcon` values (`automatic`, `detailed`, `standard`, `smile`, `frown`) remain valid and are preserved on import/export. The portrait is now fixed; this field is ignored.
 - `extraction.json` stores global Library exclusion rules; **Settings → Extraction** edits them. Apply and Reload rescan open libraries. See [Card extraction](../../user-docs/extraction.md).

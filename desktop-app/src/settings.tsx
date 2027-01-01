@@ -142,7 +142,7 @@ export function Settings({
                 Choose…
               </button>
               <button
-                title="Use Documents/Mathlidelux"
+                title={`Use ${defaultProjectDirectory}`}
                 disabled={!settings.projectDirectory}
                 onClick={() => update({ projectDirectory: "" })}
               >
