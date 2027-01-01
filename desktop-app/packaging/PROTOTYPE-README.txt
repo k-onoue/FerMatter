@@ -39,7 +39,7 @@ It replaces the existing FerMatter app at that path, including the old-ID previe
 The permanent app identifier is io.github.fermatter.fermatter. Legacy
 preferences and WebView storage remain available through compatibility paths.
 macOS may request folder access again. New project source folders default to
-~/Documents/Mathlidelux. Projects opened from an existing folder stay in that
+~/Documents/FerMatter. Projects opened from an existing folder stay in that
 location. Project metadata and caches live in
 ~/Library/Application Support/Slide Math/Rust Preview (the existing internal
 folder name is retained). Legacy Swift data is kept in its original location;

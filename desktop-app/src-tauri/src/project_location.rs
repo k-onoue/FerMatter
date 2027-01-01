@@ -22,7 +22,7 @@ pub fn default_directory() -> Result<PathBuf> {
     let documents = documents.or_else(|| dirs::home_dir().map(|home| home.join("Documents")));
     Ok(documents
         .ok_or("Documents folder is unavailable")?
-        .join("Mathlidelux"))
+        .join("FerMatter"))
 }
 
 pub fn validate_path(path: &str) -> Result<()> {
@@ -187,6 +187,24 @@ pub fn copy_folder(source: &Path, parent: &Path, name: &str) -> Result<PathBuf> 
 
 #[cfg(test)]
 mod tests {
+    #[cfg(not(windows))]
+    #[test]
+    fn documents_default_uses_fermatter_without_replacing_saved_paths() {
+        let documents =
+            dirs::document_dir().unwrap_or_else(|| dirs::home_dir().unwrap().join("Documents"));
+        let default = documents.join("FerMatter");
+        assert_eq!(directory(&json!({}), "").unwrap(), default);
+        assert_eq!(
+            directory(&json!({"projectDirectory":""}), "").unwrap(),
+            default
+        );
+        let saved = documents.join("Mathlidelux");
+        assert_eq!(
+            directory(&json!({"projectDirectory":saved}), "").unwrap(),
+            saved
+        );
+    }
+
     #[cfg(windows)]
     #[test]
     fn windows_default_uses_the_local_profile_without_replacing_saved_paths() {

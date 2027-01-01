@@ -81,7 +81,7 @@ it.each(["MacIntel", "Linux x86_64"])(
   "retains the explicit folder choice on %s",
   async (platform) => {
     vi.spyOn(navigator, "platform", "get").mockReturnValue(platform);
-    const directory = "/example/Documents/Mathlidelux";
+    const directory = "/example/Documents/FerMatter";
     render(<ProjectSetup initialDirectory={directory} onComplete={vi.fn()} />);
     expect(screen.queryByText(directory)).toBeNull();
     expect(
@@ -90,6 +90,9 @@ it.each(["MacIntel", "Linux x86_64"])(
     ).toBe(true);
     open.mockResolvedValueOnce(directory);
     fireEvent.click(screen.getByRole("button", { name: "Choose Folder…" }));
+    expect(open).toHaveBeenCalledWith(
+      expect.objectContaining({ defaultPath: directory }),
+    );
     await screen.findByText(directory);
     expect(
       (screen.getByRole("button", { name: "Next" }) as HTMLButtonElement)
